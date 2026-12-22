@@ -398,26 +398,37 @@
           -webkit-appearance: none;
         }
 
-        .modal-dialog {
-          width: min(360px, calc(100vw - 32px));
-        }
-
         .ctk-entry {
           height: 40px;
           font-size: 16px;
         }
 
+        .modal-body {
+          min-width: 0;
+        }
+
+        .modal-dialog {
+          width: min(360px, calc(100vw - 32px));
+          max-width: calc(100vw - 32px);
+        }
+
         .modal-actions {
           display: flex;
+          justify-content: stretch;
           gap: 10px;
           width: 100%;
+          min-width: 0;
+          box-sizing: border-box;
         }
 
         .modal-actions .ctk-btn {
-          flex: 1;
-          width: 0;
+          flex: 1 1 0;
+          width: auto;
           min-width: 0;
           padding: 0 8px;
+          text-align: center;
+          justify-content: center;
+          overflow: hidden;
         }
       }
 
