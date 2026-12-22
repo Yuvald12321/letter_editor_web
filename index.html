@@ -104,6 +104,17 @@
         flex-shrink: 0;
       }
 
+      .left-controls {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+      }
+
+      .left-controls #installBtn {
+        width: 100px;
+      }
+
       .segmented-btn {
         display: inline-flex;
         align-items: stretch;
@@ -332,8 +343,12 @@
           gap: 8px;
         }
 
+        .left-controls {
+          justify-content: center;
+          width: 100%;
+        }
+
         .segmented-btn {
-          justify-self: center;
           margin: 0;
           height: 36px;
         }
@@ -398,15 +413,18 @@
 
   <body>
     <header class="top-bar">
-      <div class="segmented-btn" role="group" aria-label="Appearance Mode">
-        <button type="button" id="btnDark" data-mode="dark">Dark</button>
-        <button type="button" id="btnLight" data-mode="light">Light</button>
+      <div class="left-controls">
+        <div class="segmented-btn" role="group" aria-label="Appearance Mode">
+          <button type="button" id="btnDark" data-mode="dark">Dark</button>
+          <button type="button" id="btnLight" data-mode="light">Light</button>
+        </div>
+
+        <button type="button" id="installBtn" class="ctk-btn">Install</button>
       </div>
 
       <div id="fileLabel" class="file-label" title=""></div>
 
       <div class="right-buttons">
-        <button type="button" id="installBtn" class="ctk-btn">Install</button>
         <button type="button" id="openBtn" class="ctk-btn">Open</button>
         <button type="button" id="closeBtn" class="ctk-btn">Close file</button>
         <button type="button" id="saveBtn" class="ctk-btn">Save</button>
