@@ -1,4 +1,4 @@
-const CACHE_NAME = "letter-editor-v1";
+const CACHE_NAME = "letter-editor";
 const ASSETS = [
   "./",
   "./index.html",
