@@ -144,16 +144,8 @@
         transition: background-color 0.12s ease;
       }
 
-      .segmented-btn button:hover {
-        background-color: var(--ctk-seg-unselected-hover);
-      }
-
       .segmented-btn button.selected {
         background-color: var(--ctk-seg-selected);
-      }
-
-      .segmented-btn button.selected:hover {
-        background-color: var(--ctk-seg-selected-hover);
       }
 
       .file-label {
@@ -197,10 +189,6 @@
         flex-shrink: 0;
       }
 
-      .ctk-btn:hover {
-        background-color: var(--ctk-btn-hover);
-      }
-
       .ctk-btn:active {
         filter: brightness(0.95);
       }
@@ -240,10 +228,6 @@
         border-radius: 1000px;
         border: 4px solid transparent;
         background-clip: padding-box;
-      }
-
-      .ctk-textbox::-webkit-scrollbar-thumb:hover {
-        background-color: var(--ctk-scroll-thumb-hover);
       }
 
       .ctk-textbox::-webkit-scrollbar-corner {
@@ -329,6 +313,24 @@
         display: none;
       }
 
+      @media (hover: hover) and (pointer: fine) {
+        .ctk-btn:hover {
+          background-color: var(--ctk-btn-hover);
+        }
+
+        .segmented-btn button:hover {
+          background-color: var(--ctk-seg-unselected-hover);
+        }
+
+        .segmented-btn button.selected:hover {
+          background-color: var(--ctk-seg-selected-hover);
+        }
+
+        .ctk-textbox::-webkit-scrollbar-thumb:hover {
+          background-color: var(--ctk-scroll-thumb-hover);
+        }
+      }
+
       @media (max-width: 560px) {
         html,
         body {
@@ -357,12 +359,6 @@
           padding: 0 16px;
         }
 
-        .file-label {
-          order: initial;
-          min-height: 18px;
-          padding: 0 5px;
-        }
-
         .right-buttons {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -371,10 +367,23 @@
           margin: 0;
         }
 
+        .right-buttons .ctk-btn {
+          width: 100%;
+          min-width: 0;
+          padding-left: 4px;
+          padding-right: 4px;
+          font-size: 14px;
+        }
+
         .ctk-btn {
           width: 100%;
           height: 40px;
           font-size: 14px;
+        }
+
+        .file-label {
+          min-height: 18px;
+          padding: 0 5px;
         }
 
         .ctk-textbox {
@@ -400,10 +409,6 @@
       }
 
       @media (max-width: 360px) {
-        .right-buttons {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
         .segmented-btn button {
           padding: 0 12px;
         }
